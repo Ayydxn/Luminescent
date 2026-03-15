@@ -31,6 +31,13 @@ dependencies {
     // After uncommenting this and reloading Gradle, you'll have to add -Ddevauth.enabled=true to your JVM arguments
     // in order to enable DevAuth.
     //modRuntimeOnly("me.djtheredstoner:DevAuth-fabric:${rootProject.property("devauth_version")}")
+
+    // Import all local libraries including the Ultralight bindings
+    implementation(fileTree("libs") { include("*.jar") })
+
+    // Utility Libraries
+    implementation("org.tukaani:xz:${rootProject.property("xz_version")}") // Used by Apache Commons Compress
+    include("org.tukaani:xz:${rootProject.property("xz_version")}")
 }
 
 tasks {

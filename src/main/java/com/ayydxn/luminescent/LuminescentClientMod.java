@@ -11,6 +11,7 @@ import org.apache.logging.log4j.core.Logger;
 public class LuminescentClientMod implements ClientModInitializer
 {
     public static final Logger LOGGER = (Logger) LogManager.getLogger("Luminescent");
+    public static final String MOD_ID = "luminescent";
 
     @Override
     public void onInitializeClient()
