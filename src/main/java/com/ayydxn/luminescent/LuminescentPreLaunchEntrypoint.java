@@ -23,7 +23,7 @@ public class LuminescentPreLaunchEntrypoint implements PreLaunchEntrypoint
     @Override
     public void onPreLaunch()
     {
-        LuminescentClientMod.LOGGER.info("Bootstrapping Voxellight...");
+        LuminescentClientMod.LOGGER.info("Bootstrapping Luminescent...");
 
         // Putting them in here is easier as we then don't have to deal with setting library paths and by extension avoid errors when the libraries get loaded.
         Path ultralightLibrariesDirectory = FabricLoader.getInstance().getGameDir();

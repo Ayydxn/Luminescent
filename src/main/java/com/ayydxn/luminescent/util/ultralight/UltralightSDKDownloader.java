@@ -42,7 +42,7 @@ public class UltralightSDKDownloader
 
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
         connection.setRequestMethod("GET");
-        connection.setRequestProperty("User-Agent", "Voxellight-UltralightDownloader");
+        connection.setRequestProperty("User-Agent", "Luminescent-UltralightDownloader");
         connection.setInstanceFollowRedirects(true);
 
         int responseCode = connection.getResponseCode();
