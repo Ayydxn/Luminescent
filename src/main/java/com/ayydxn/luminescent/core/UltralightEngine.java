@@ -2,8 +2,10 @@ package com.ayydxn.luminescent.core;
 
 import com.ayydxn.luminescent.LuminescentClientMod;
 import com.ayydxn.luminescent.util.LuminescentConstants;
+import com.google.common.collect.Lists;
 import net.minecraft.MinecraftVersion;
 
+import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import static org.lwjgl.ultralight.AppCore.*;
@@ -13,12 +15,14 @@ public class UltralightEngine
 {
     private static UltralightEngine INSTANCE;
 
+    private final List<UltralightView> views = Lists.newArrayList();
     private final AtomicBoolean isInitializedScheduled = new AtomicBoolean(false);
 
     private volatile boolean isInitialized;
-    
+
     private long ulApp;
     private long ulRenderer;
+    private long ulDefaultSession;
 
     private UltralightEngine()
     {
@@ -53,6 +57,7 @@ public class UltralightEngine
 
         this.ulApp = ulCreateApp(appSettings, ulConfig);
         this.ulRenderer = ulAppGetRenderer(this.ulApp);
+        this.ulDefaultSession = ulDefaultSession(this.ulRenderer);
 
         ulDestroySettings(appSettings);
         ulDestroyConfig(ulConfig);
@@ -79,6 +84,17 @@ public class UltralightEngine
         ulUpdate(this.ulRenderer);
         ulRefreshDisplay(this.ulRenderer, 0);
         ulRender(this.ulRenderer);
+
+        synchronized (this.views)
+        {
+            for (UltralightView view : this.views)
+            {
+                if (!view.isDestroyed())
+                    view.update();
+            }
+
+            this.views.removeIf(UltralightView::isDestroyed);
+        }
     }
 
     public void shutdown()
@@ -88,11 +104,32 @@ public class UltralightEngine
         this.isInitialized = false;
     }
 
+    public UltralightView createView(int width, int height, boolean isTransparent)
+    {
+        if (!this.isInitialized)
+            throw new IllegalStateException("Attempted to create a view when Ultralight wasn't initialized!");
+
+        UltralightView view = new UltralightView(this, width, height, isTransparent);
+        this.views.add(view);
+
+        return view;
+    }
+
     public static UltralightEngine getInstance()
     {
         if (INSTANCE == null)
             INSTANCE = new UltralightEngine();
 
         return INSTANCE;
+    }
+
+    public long getRenderer()
+    {
+        return this.ulRenderer;
+    }
+
+    public long getDefaultSession()
+    {
+        return this.ulDefaultSession;
     }
 }

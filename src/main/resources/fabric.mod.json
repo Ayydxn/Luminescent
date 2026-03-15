@@ -13,7 +13,7 @@
 	},
 	"license": "${license}",
 	"icon": "assets/${id}/${icon_file}",
-	"environment": "*",
+	"environment": "client",
 	"entrypoints": {
 		"preLaunch": [
 			"com.ayydxn.luminescent.LuminescentPreLaunchEntrypoint"
